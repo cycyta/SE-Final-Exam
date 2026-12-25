@@ -219,3 +219,25 @@ a:focus-visible {
     text-align: right;
     font-variant-numeric: tabular-nums;
 }
+
+/* Segment distribution */
+.segment-share-meter {
+    width: 100%;
+    min-width: 120px;
+    max-width: 320px;
+    height: 18px;
+    vertical-align: middle;
+}
+
+.segment-share-meter::-webkit-meter-optimum-value {
+    background: #176e78;
+}
+
+.segment-share-meter::-moz-meter-bar {
+    background: #176e78;
+}
+
+.analysis-table tfoot {
+    background: #eef3f7;
+    font-weight: 600;
+}

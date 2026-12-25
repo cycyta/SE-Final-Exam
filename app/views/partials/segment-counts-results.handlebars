@@ -1,0 +1,60 @@
+<section id="segment-counts-results"
+         aria-live="polite"
+         data-list-id="{{listId}}"
+         data-ranking-count="{{rankingCount}}"
+         data-segment-count="{{segmentCount}}">
+
+    <h2>{{selectedListLabel}}</h2>
+
+    <p class="analysis-description">
+        {{rankingCountFormatted}} supercomputers across
+        {{segmentCount}} segment categories.
+        Ordered by computer count, highest first.
+    </p>
+
+    <div class="analysis-table-wrap">
+        <table class="analysis-table">
+            <thead>
+                <tr>
+                    <th scope="col">Segment</th>
+                    <th scope="col" class="numeric">Computers</th>
+                    <th scope="col">Share of selected list</th>
+                    <th scope="col" class="numeric">Percentage</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {{#each rows}}
+                <tr data-segment="{{segmentName}}"
+                    data-computer-count="{{count}}">
+                    <td>{{segmentName}}</td>
+                    <td class="numeric">{{countFormatted}}</td>
+                    <td>
+                        <meter
+                            class="segment-share-meter"
+                            min="0"
+                            max="{{../meterMax}}"
+                            value="{{count}}"
+                            aria-label="{{segmentName}}: {{percentage}} percent">
+                        </meter>
+                    </td>
+                    <td class="numeric">{{percentage}}%</td>
+                </tr>
+                {{/each}}
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th scope="row">Total</th>
+                    <td class="numeric">
+                        <strong>{{rankingCountFormatted}}</strong>
+                    </td>
+                    <td></td>
+                    <td class="numeric">
+                        {{#if rankingCount}}100.0%{{else}}0.0%{{/if}}
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</section>

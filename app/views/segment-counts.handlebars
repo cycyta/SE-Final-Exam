@@ -1,0 +1,31 @@
+<h1>Supercomputers by Segment</h1>
+
+<p class="analysis-description">
+    Explore how supercomputers are distributed across
+    segments in each publication list.
+</p>
+
+<section class="analysis-panel">
+    <form class="analysis-toolbar"
+          method="get"
+          action="/segment-counts"
+          hx-get="/segment-counts"
+          hx-target="#segment-counts-results"
+          hx-swap="outerHTML">
+
+        <div class="analysis-field">
+            <label for="segment-list">Publication list</label>
+            <select id="segment-list" name="list">
+                {{#each lists}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>
+                    {{label}}
+                </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <button type="submit">Apply filter</button>
+    </form>
+
+    {{> segment-counts-results}}
+</section>
