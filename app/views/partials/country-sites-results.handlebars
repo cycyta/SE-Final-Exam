@@ -1,0 +1,65 @@
+<section id="country-sites-results"
+         data-list-id="{{listId}}"
+         data-country-id="{{countryId}}"
+         data-ranking-count="{{rankingCount}}"
+         data-site-count="{{siteCount}}"
+         aria-live="polite">
+
+    <h2>{{countryName}} - {{publication}}</h2>
+
+    <p class="analysis-description">
+        {{rankingCount}} supercomputers across {{siteCount}} sites.
+        Ordered by computer count, highest first.
+    </p>
+
+    {{#if hasRows}}
+
+        <div class="analysis-table-wrap">
+
+            <table class="analysis-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Site ID</th>
+                        <th scope="col">Site name</th>
+                        <th scope="col" class="numeric">Computers</th>
+                        <th scope="col" class="numeric">Share of country</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {{#each rows}}
+                        <tr data-site-id="{{siteId}}"
+                            data-computer-count="{{computerCount}}">
+                            <td>{{siteId}}</td>
+                            <td class="country-site-name">{{siteName}}</td>
+                            <td class="numeric">{{computerCount}}</td>
+                            <td class="numeric">{{percentage}}%</td>
+                        </tr>
+                    {{/each}}
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <th scope="row" colspan="2">Total</th>
+                        <td class="numeric">{{rankingCount}}</td>
+                        <td class="numeric">100.0%</td>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+
+        <p class="analysis-description">
+            Individual percentages are rounded to one decimal place.
+        </p>
+
+    {{else}}
+
+        <p class="empty-country-sites">
+            No supercomputers from this country appear in the
+            selected publication list.
+        </p>
+
+    {{/if}}
+
+</section>

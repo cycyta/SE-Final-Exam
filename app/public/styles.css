@@ -282,3 +282,16 @@ a:focus-visible {
         grid-template-columns: 1fr;
     }
 }
+
+/* Supercomputer counts by country and site */
+.analysis-table .country-site-name {
+    white-space: normal;
+    min-width: 180px;
+}
+
+.empty-country-sites {
+    padding: 1.25rem;
+    background: #eef3f7;
+    border-radius: 6px;
+    color: #102d40;
+}

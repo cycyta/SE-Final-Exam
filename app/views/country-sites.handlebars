@@ -1,0 +1,47 @@
+<h1>Supercomputers by Country and Site</h1>
+
+<p class="analysis-description">
+    Compare the number of supercomputers at individual sites
+    within a selected country and publication list.
+</p>
+
+<section class="analysis-panel">
+
+    <form class="analysis-toolbar"
+          method="get"
+          action="/country-sites"
+          hx-get="/country-sites"
+          hx-target="#country-sites-results"
+          hx-swap="outerHTML">
+
+        <div class="analysis-field">
+            <label for="country-site-list">Publication list</label>
+
+            <select id="country-site-list" name="list" required>
+                {{#each lists}}
+                    <option value="{{id}}"{{#if selected}} selected{{/if}}>
+                        {{label}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="analysis-field">
+            <label for="country-site-country">Country</label>
+
+            <select id="country-site-country" name="country" required>
+                {{#each countries}}
+                    <option value="{{id}}"{{#if selected}} selected{{/if}}>
+                        {{name}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <button type="submit">Apply filters</button>
+
+    </form>
+
+    {{> country-sites-results}}
+
+</section>
