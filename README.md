@@ -1,29 +1,195 @@
-# SE-Final-Exam
+# TOP500 Explorer
 
-# Software Engineering Final Examination
-
-## Project Overview
-
-A three-tier web application for analyzing TOP500 supercomputer
-data from 2018 to 2026.
+Software Engineering Take-Home Final Examination project: a three-tier
+web application for exploring TOP500 supercomputer rankings and
+performance history.
 
 ## Technology Stack
 
-- Frontend: HTML, CSS, and HTMX
-- Backend: Node.js and Express.js
-- Database: MySQL
+- Frontend: HTML, CSS, Handlebars, and HTMX
+- Application: Node.js and Express.js
+- Database client: `mysql2`
+- Database: MySQL 8.4 with InnoDB
 - Deployment: Docker and Docker Compose
-- Version Control: Git and GitHub
+- Version control: Git and GitHub
 
-## Dataset
+## Quick Start
 
-- Source: TOP500 Supercomputers
-- File: data/data.tsv
-- Format: TSV
-- Total records: 9,000
-- Publication lists: 18
+### Prerequisites
 
-## Database Design
+- Git
+- Docker Desktop, or Docker Engine with Docker Compose
+- Docker running before deployment
+
+### Run the application
+
+```sh
+git clone https://github.com/cycyta/SE-Final-Exam.git
+cd SE-Final-Exam
+docker compose up
+```
+
+The application is intended to be available at
+<http://127.0.0.1:3035/>. Its readiness endpoint is
+<http://127.0.0.1:3035/health>; when ready, it reports `status: "ok"`
+and `rankings: 9000`.
+
+This command builds and starts the web and database services. On the
+first startup with a new database volume, MySQL initializes the schema,
+loads the supplied TSV data, and configures the application's
+read-only database account. Compose waits for the database health check
+before starting the web application. See
+[Docker Compose Deployment Configuration](#docker-compose-deployment-configuration)
+for configuration, persistence, and shutdown details.
+
+Optionally start in the background:
+
+```sh
+docker compose up -d
+```
+
+## Dataset Overview
+
+The application uses the supplied TOP500 examination dataset at
+`data/data.tsv`. It is a tab-separated file covering June 2018 through
+November 2026. It contains 9,000 historical ranking records across 18
+publication lists, with 500 records in each list.
+
+| Measure | Dataset count |
+|---|---:|
+| Historical ranking records | 9,000 |
+| Unique supercomputers | 1,516 |
+| Publication lists | 18 |
+| Countries | 49 |
+| Segments | 6 |
+| Sites | 522 |
+| Historical site observations | 4,162 |
+
+Ranking records are historical appearances, not unique systems. A
+supercomputer may therefore appear in multiple publication lists.
+Source values and unusual source observations are preserved; the
+documented performance-unit conversion is explained under
+[Database Design and Normalization](#database-design-and-normalization).
+
+## Examination Requirements and Implemented Features
+
+The application implements the five required analyses and one additional
+historical performance analysis. Each feature uses the supplied dataset
+and updates results through HTMX while retaining standard form actions
+for progressive enhancement.
+
+### 1. Average Rmax — `/average-rmax`
+
+Calculates average Rmax using SQL `AVG`, grouped by segment and
+publication list. Users can view all lists or select one, and order
+results by highest average first, lowest average first, or newest
+publication first (with average performance as a tie-breaker).
+Stored GFlop/s values are converted to TFlop/s by dividing by 1,000.
+
+### 2. Segment Counts — `/segment-counts`
+
+Users select a publication list and see the number of ranked
+supercomputers in each canonical segment. Results are ordered by count
+descending, then segment name; all six segments are represented,
+including segments with zero systems in the selected list.
+
+### 3. Rank History — `/rank-history`
+
+Users search systems by system ID, computer description, manufacturer,
+or site, then choose a supercomputer to inspect its rankings across all
+publication lists in chronological order. Lists where it did not appear
+are shown as “Not ranked.”
+
+### 4. Country and Site Counts — `/country-sites`
+
+Users select a country and publication list. The results group the
+historical ranking records by site and order sites by computer count
+descending, then site name and site ID. A clear empty state is shown if
+the country has no systems in that list.
+
+### 5. Rank Range — `/rank-range`
+
+Users select a publication list and inclusive minimum and maximum ranks.
+Valid values are integers from 1 through 500; reversed or otherwise
+invalid ranges receive an HTTP 400 response with a validation message.
+Results are ordered by rank.
+
+### 6. Historical Performance Trends — `/performance-trends`
+
+The additional feature presents maximum, average, and total Rmax for
+each publication list, with a historical chart and corresponding data
+table. Data is ordered chronologically, and users select the chart
+metric through an HTMX update. This adds cross-list performance trend
+analysis beyond the five required point-in-time and system-level
+queries.
+
+## Three-Tier Application Architecture
+
+The application separates presentation, request handling, and database
+access:
+
+```mermaid
+flowchart LR
+    User[User] -->|HTML forms and HTMX| Views[Presentation layer<br/>Handlebars, HTML, CSS, HTMX]
+    Views -->|HTTP requests| Routes[Application layer<br/>Node.js and Express routes]
+    Routes -->|Repository calls| Repositories[Data access<br/>Repository modules and mysql2]
+    Repositories -->|Parameterized SQL| MySQL[(MySQL normalized database)]
+    MySQL --> Repositories --> Routes -->|HTML pages or fragments| Views
+```
+
+- **Presentation:** Handlebars layouts, views and partials render HTML,
+  forms, tables, charts, and HTMX result fragments. CSS supplies the
+  visual presentation.
+- **Application:** Express routes validate request parameters, call
+  repository functions, and select full-page or HTMX responses.
+- **Data:** Repository modules use `mysql2` to execute parameterized SQL
+  against the normalized MySQL schema.
+
+## Software Engineering Principles
+
+- **Separation of concerns and three-tier design:** routes, query
+  repositories, templates, and styles have separate responsibilities.
+- **Modularity:** features have dedicated route and repository modules.
+- **Normalization and history:** identities are separated from
+  publication-specific ranking and site observations.
+- **Maintainability:** consistent project organization, shared
+  Handlebars layouts and partials, and reusable CSS styles and variables.
+- **Defensive programming:** routes validate user-supplied identifiers,
+  sort options, metrics, and rank ranges before querying.
+- **Security and least privilege:** queries are parameterized, the web
+  account receives read-only database access, and database connection
+  settings are supplied through environment variables.
+- **Verification and regression checks:** SQL validation and reusable
+  HTTP checks cover records, responses, HTMX fragments, invalid inputs,
+  and rank-range boundaries.
+- **Reproducibility:** Dockerfiles, Compose configuration, and the npm
+  lock file support repeatable setup and deployment.
+- **Version control:** the commit history records individual
+  examination tasks and feature development; current Task 5 commit
+  status is described under [Version Control](#version-control).
+
+These practices support the examination requirements and project
+quality; they are not additional grading requirements.
+
+## UI/UX and Accessibility
+
+The overview retains four dataset statistics and provides six clickable
+feature cards. Navigation is consistent across pages and highlights the
+current route. Responsive styles cover desktop, tablet, and narrow
+mobile layouts, including compact two-column mobile navigation.
+
+Forms and buttons use consistent styling; HTMX requests display loading
+indicators. Result tables remain complete and can be scrolled
+horizontally in their containers on narrow screens, with a mobile
+scrolling instruction. Empty results and validation errors have visible
+messages. Keyboard focus indicators, skip-to-content navigation,
+associated form labels, and status/alert semantics support keyboard and
+assistive-technology use.
+
+Visual checks were made at desktop and representative mobile sizes,
+including a 375 × 812 viewport. This is not a claim of full WCAG
+conformance, comprehensive automated accessibility certification, or
+testing on every browser and device.
 
 ## Database Design and Normalization
 
@@ -233,7 +399,8 @@ Dataset-level verification reconstructed all 9,000
 source records and all 17 original attributes
 without losing any values.
 
-SQL-based validation will be performed in Task 3.
+The SQL validation procedure and recorded validation results
+are documented under [Testing and Validation](#testing-and-validation).
 
 
 ## SQL and ETL
@@ -866,6 +1033,18 @@ WHERE TABLE_SCHEMA = 'top500'
 DROP TEMPORARY TABLE validation_source;
 ```
 
+### 4. Web reader permissions (04-reader-access.sql)
+
+This initialization script grants the application account only
+`SELECT` access to the `top500` database:
+
+```sql
+-- Grant the web application read-only access after schema creation and ETL.
+-- The MySQL Docker image creates the account during initialization.
+
+GRANT SELECT ON top500.* TO 'top500_reader'@'%';
+```
+
 ### Verification Results
 
 | Verification | Result |
@@ -892,10 +1071,216 @@ and invalid publication months.
 
 All five tests passed.
 
-## Application Features
+## Testing and Validation
 
-To be completed in Task 4.
+### SQL data validation
 
-## Deployment
+`database/03-validation.sql` independently reloads the original TSV
+into a temporary validation table, reconstructs and compares normalized
+records, checks ranking coverage and standardized mappings, reports
+preserved source anomalies, and inspects schema constraints and
+nullability. The script is separate from Docker's automatic
+initialization; the database Dockerfile does not execute it.
 
-To be completed in Task 5.
+With the Compose services running, it can be run from Windows
+PowerShell from the repository root without putting a password in the
+command line:
+
+```powershell
+$sql = Get-Content -Raw .\database\03-validation.sql
+$sql | docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --user=root top500'
+```
+
+The database image includes the source file in MySQL's permitted
+`/var/lib/mysql-files/` directory. The temporary validation table is
+dropped at the end of the script.
+
+The recorded SQL validation results are:
+
+| Check | Result |
+|---|---:|
+| Permanent tables / primary keys / foreign keys | 9 / 9 / 9 |
+| Unique constraints / check constraints | 6 / 2 |
+| Source / reconstructed records | 9,000 / 9,000 |
+| Missing or changed / unexpected ranking records | 0 / 0 |
+| Invalid publication lists | 0 |
+| Incorrect country / segment mappings | 0 / 0 |
+| Preserved source records with Rmax greater than Rpeak | 2 |
+| Nullable permanent columns | 0 |
+
+Five negative constraint checks were also recorded: duplicate rankings,
+invalid ranks, invalid historical site references, duplicate
+publication dates, and invalid publication months were rejected.
+
+### Application and HTTP testing
+
+Application feature testing covered SQL aggregation and results,
+HTMX partial responses, invalid inputs, rank-range boundaries, and UI
+regression checks. The reusable Windows PowerShell 5.1 integration
+script is [`scripts/test-http.ps1`](scripts/test-http.ps1). It checks
+health response values, the homepage, all six feature routes, CSS,
+HTMX and favicon assets, representative HTMX fragments, range bounds
+and invalid inputs. It prints a result per named test case and exits
+nonzero if a test fails.
+
+Run it against the default deployment:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-http.ps1 -BaseUrl "http://127.0.0.1:3035"
+```
+
+For an isolated test deployment on port 3036:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-http.ps1 -BaseUrl "http://127.0.0.1:3036"
+```
+
+The current script contains 23 named test cases. The verified
+PowerShell run against port 3036 reported **23 PASS, 0 FAIL (100% pass
+rate)**.
+
+### Docker Compose verification
+
+The recorded isolated Compose checks reported healthy database and web
+services, a health response with 9,000 ranking records, 10 passing
+integration checks, verified read-only reader permissions, and
+database statistics matching the baseline. Persistence was reported
+as verified after recreating the Compose containers while retaining
+the named database volume; the expected ranking record count remained
+available. Port 3036 was used for that isolated environment. It is not
+the default examiner port.
+
+The final GitHub-clone deployment has not yet been verified. Current
+Docker deployment files are present in the local worktree but remain
+untracked; see [Known Limitations and Pending Verification](#known-limitations-and-pending-verification).
+
+### Independent technical review
+
+A read-only review with GitHub Copilot Agent identified no critical
+data-integrity or application defects. This review is not a formal
+security certification or a guarantee of correctness.
+
+## Docker Compose Deployment Configuration
+
+The intended examination workflow is `docker compose up` as shown in
+[Quick Start](#quick-start). The Compose configuration builds two
+services:
+
+- `db` builds from `database/Dockerfile`, based on MySQL 8.4. The
+  Dockerfile copies `data/data.tsv` into MySQL's import directory and
+  copies `01-schema.sql`, `02-etl.sql`, and `04-reader-access.sql` into
+  `/docker-entrypoint-initdb.d/`.
+- `web` builds from `app/Dockerfile`, installs the locked production
+  dependencies, and runs the Express application on container port
+  3000. Its database host, port, database, reader name, and password are
+  configured through environment variables.
+
+MySQL runs the schema, ETL, and reader-permission scripts automatically
+when it initializes an empty data directory. This initialization does
+not rerun for a previously initialized volume. The database health
+check verifies that the reader can query `ranking_entries` and receives
+9,000 records. Compose waits for that check before starting the web
+service. The web health check calls `/health` and verifies the ready
+status and expected ranking count.
+
+The named `mysql-data` volume preserves database files across container
+recreation. The web service is published on the host loopback interface
+at port 3035 by default. To choose another host port, set
+`TOP500_WEB_PORT`.
+
+### Supported environment variables
+
+| Variable | Default behavior | Purpose |
+|---|---|---|
+| `TOP500_WEB_PORT` | `3035` | Host port bound to the web application |
+| `TOP500_ROOT_PASSWORD` | Compose's local demonstration root credential | MySQL root credential for database initialization |
+| `TOP500_DB_PASSWORD` | Compose's local demonstration reader credential | Password for the `top500_reader` account and web connection |
+
+The Compose password defaults are for local examination
+demonstration only and are not production credentials. For a new
+database volume, configure any password overrides before the first
+`docker compose up`. MySQL initialization does not change account
+passwords in a volume that already exists when environment values are
+changed. Do not commit private values; the repository's `.gitignore`
+excludes local `.env` files.
+
+### Stop and retain database data
+
+```sh
+docker compose down
+```
+
+This removes the Compose containers and network but retains the
+`mysql-data` volume. Do not use `docker compose down -v` for normal
+shutdown: `-v` also removes the database volume and its data.
+
+For isolated verification, the local test environment used Compose
+project name `se-final-compose-check` and host port 3036. The default
+examiner workflow remains port 3035.
+
+## Project Structure
+
+```text
+.
+|-- app/
+|   |-- repositories/       # Parameterized database queries
+|   |-- routes/             # Express request validation and responses
+|   |-- views/              # Handlebars pages, layouts, and partials
+|   |-- public/              # CSS and static assets
+|   |-- app.js
+|   |-- db.js
+|   |-- Dockerfile
+|   |-- package.json
+|   `-- package-lock.json
+|-- database/
+|   |-- 01-schema.sql
+|   |-- 02-etl.sql
+|   |-- 03-validation.sql
+|   |-- 04-reader-access.sql
+|   `-- Dockerfile
+|-- data/
+|   `-- data.tsv
+|-- scripts/
+|   `-- test-http.ps1
+|-- compose.yaml
+`-- README.md
+```
+
+## Version Control
+
+The Git history includes task-specific commits for Tasks 1–3, the
+Task 4 application foundation, and separate feature commits for
+Features 1–6. It also includes commits for navigation/favicon work,
+responsive UI and accessibility, and reusable HTTP integration tests.
+Examples from the current history include:
+
+| Work | Commit |
+|---|---|
+| Task 1 repository and dataset | `377df53` |
+| Task 2 normalized database and ER model | `d108b26` |
+| Task 3 schema, ETL, and validation | `9e4a754` |
+| Task 4 application foundation | `6921216` |
+| Feature 1 — Average Rmax | `87b9663` |
+| Feature 2 — Segment Counts | `b2411e1` |
+| Feature 3 — Rank History | `96f0439` |
+| Feature 4 — Country and Site Counts | `beae32c` |
+| Feature 5 — Rank Range | `85ad438` |
+| Feature 6 — Performance Trends | `1c07bcc` |
+| Responsive UI and accessibility | `5c1d95d` |
+| HTTP integration and regression tests | `d612640` |
+
+Task 5 files are currently implemented and tested locally but are not
+committed yet; no Task 5 commit is claimed here.
+
+## Known Limitations and Pending Verification
+
+- Fresh-clone deployment from the final GitHub repository remains
+  unverified.
+- `compose.yaml`, `database/Dockerfile`, and
+  `database/04-reader-access.sql` are currently untracked. They must be
+  committed before the documented fresh-clone workflow can use them.
+- Segment-code mappings are inferred from the supplied dataset and are
+  not presented as an official TOP500 code dictionary.
+- The project is intended as a local examination demonstration.
+  Production deployment would require production-grade secrets and
+  operational security configuration.

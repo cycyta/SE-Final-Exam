@@ -1,0 +1,59 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: database/Dockerfile
+    environment:
+      MYSQL_ROOT_PASSWORD: "${TOP500_ROOT_PASSWORD:-top500-local-root-demo}"
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_USER: top500_reader
+      MYSQL_PASSWORD: "${TOP500_DB_PASSWORD:-top500-local-reader-demo}"
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          test "$$(MYSQL_PWD="$$MYSQL_PASSWORD"
+          mysql --protocol=TCP -h 127.0.0.1
+          -u "$$MYSQL_USER" -D top500 -Nse
+          'SELECT COUNT(*) FROM ranking_entries')" = "9000"
+      interval: 5s
+      timeout: 5s
+      start_period: 45s
+      retries: 30
+
+  web:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: top500
+      DB_USER: top500_reader
+      DB_PASSWORD: "${TOP500_DB_PASSWORD:-top500-local-reader-demo}"
+
+    ports:
+      - "127.0.0.1:${TOP500_WEB_PORT:-3035}:3000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health').then(async r => { const b = await r.json(); if (!r.ok || b.status !== 'ok' || b.rankings !== 9000) process.exit(1); }).catch(() => process.exit(1));"
+      interval: 5s
+      timeout: 5s
+      start_period: 15s
+      retries: 12
+
+volumes:
+  mysql-data:
