@@ -1,0 +1,131 @@
+:root {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #172b42;
+    background: #f4f7fb;
+    line-height: 1.5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.site-header {
+    background: #102d48;
+    color: #fff;
+}
+
+.navigation,
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 28px;
+}
+
+.brand {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.page {
+    padding-top: 40px;
+}
+
+h1, h2, p {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #516579;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #dce4ec;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.metric {
+    background: #f6f8fb;
+    border: 1px solid #e0e7ef;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.metric span {
+    display: block;
+    color: #516579;
+    font-size: 0.9rem;
+}
+
+.metric strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 2rem;
+    font-variant-numeric: tabular-nums;
+    color: #102d48;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #176b78;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #125560;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #2386bb;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .page,
+    .navigation {
+        padding: 20px 16px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}

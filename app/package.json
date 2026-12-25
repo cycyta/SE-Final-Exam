@@ -1,0 +1,17 @@
+{
+  "name": "top500-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=22.23.5"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "express-handlebars": "9.0.6",
+    "htmx.org": "2.0.11",
+    "mysql2": "3.27.0"
+  }
+}

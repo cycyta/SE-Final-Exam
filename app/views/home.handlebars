@@ -1,0 +1,18 @@
+<section class="page-heading">
+    <h1>Supercomputer overview</h1>
+    <p>Explore historical TOP500 supercomputer rankings and performance.</p>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <h2>Dataset summary</h2>
+        <button type="button"
+                hx-get="/overview/metrics"
+                hx-target="#overview-metrics"
+                hx-swap="outerHTML">
+            Refresh data
+        </button>
+    </div>
+
+    {{> overview-metrics overview}}
+</section>
