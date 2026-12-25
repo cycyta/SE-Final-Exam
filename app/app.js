@@ -59,6 +59,8 @@ app.use('/average-rmax', require('./routes/average-rmax'));
 
 app.use('/segment-counts', require('./routes/segment-counts'));
 
+app.use('/rank-history', require('./routes/rank-history'));
+
 app.get('/health', async (req, res) => {
     const overview = await getOverview();
 

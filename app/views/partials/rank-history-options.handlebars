@@ -1,0 +1,41 @@
+<div id="rank-history-options">
+
+    <p class="analysis-description" aria-live="polite">
+        {{matchingCount}} matching supercomputers.
+        Options use the most recent recorded site and description.
+    </p>
+
+    {{#if hasSystems}}
+
+        <form class="rank-history-filter"
+              method="get"
+              action="/rank-history"
+              hx-get="/rank-history"
+              hx-target="#rank-history-results"
+              hx-swap="outerHTML">
+
+            <input type="hidden" name="q" value="{{query}}">
+
+            <div class="analysis-field">
+                <label for="system-id">Select supercomputer</label>
+
+                <select id="system-id" name="system" required>
+                    {{#each systems}}
+                        <option value="{{id}}"{{#if selected}} selected{{/if}}>
+                            {{label}}
+                        </option>
+                    {{/each}}
+                </select>
+            </div>
+
+            <button type="submit">Show history</button>
+
+        </form>
+
+    {{else}}
+
+        <p>No matching supercomputers. Try another search term.</p>
+
+    {{/if}}
+
+</div>

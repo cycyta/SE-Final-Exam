@@ -1,0 +1,59 @@
+<section id="rank-history-results"
+         class="rank-history-results"
+         data-system-id="{{systemId}}"
+         data-publication-count="{{publicationCount}}"
+         data-ranked-count="{{rankedCount}}"
+         data-not-ranked-count="{{notRankedCount}}"
+         aria-live="polite">
+
+    {{#if hasSelection}}
+
+        <h2>Ranking history: System #{{systemId}}</h2>
+
+        <p class="rank-system-label">{{selectedLabel}}</p>
+
+        <p class="analysis-description">
+            Ranked in {{rankedCount}} of {{publicationCount}}
+            publication lists.
+            Not ranked in {{notRankedCount}} lists.
+        </p>
+
+        <div class="analysis-table-wrap">
+
+            <table class="analysis-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Publication list</th>
+                        <th scope="col" class="numeric">Rank</th>
+                        <th scope="col" class="numeric">Rmax (TFlop/s)</th>
+                        <th scope="col">Historical site</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {{#each rows}}
+                        <tr data-list-id="{{listId}}"
+                            data-rank="{{rankValue}}">
+                            <td>{{publication}}</td>
+                            <td class="numeric">{{rankDisplay}}</td>
+                            <td class="numeric">{{rmax}}</td>
+                            <td class="rank-history-site">{{siteName}}</td>
+                        </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+
+        </div>
+
+        <p class="analysis-description">
+            Lower rank numbers indicate higher relative performance.
+            Not ranked means the system is absent from that publication list.
+        </p>
+
+    {{else}}
+
+        <p>Select a supercomputer to view its ranking history.</p>
+
+    {{/if}}
+
+</section>

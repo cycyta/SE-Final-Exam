@@ -1,0 +1,35 @@
+<h1>Historical Supercomputer Ranks</h1>
+
+<p class="analysis-description">
+    Explore how an individual supercomputer's ranking changes across
+    historical TOP500 publication lists.
+</p>
+
+<section class="analysis-panel">
+
+    <form class="rank-history-filter"
+          method="get"
+          action="/rank-history"
+          hx-get="/rank-history/options"
+          hx-target="#rank-history-options"
+          hx-swap="outerHTML">
+
+        <div class="analysis-field">
+            <label for="system-search">Search supercomputers</label>
+
+            <input id="system-search"
+                   type="search"
+                   name="q"
+                   value="{{query}}"
+                   maxlength="120"
+                   placeholder="System ID, description, manufacturer or site">
+        </div>
+
+        <button type="submit">Search</button>
+    </form>
+
+    {{> rank-history-options}}
+
+    {{> rank-history-results}}
+
+</section>
