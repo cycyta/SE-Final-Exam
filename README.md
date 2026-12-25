@@ -73,6 +73,10 @@ documented performance-unit conversion is explained under
 
 ## Examination Requirements and Implemented Features
 
+All five technical examination tasks have been implemented and verified.
+The final fresh-clone deployment verification is recorded under
+[Docker Compose verification](#docker-compose-verification).
+
 The application implements the five required analyses and one additional
 historical performance analysis. Each feature uses the supplied dataset
 and updates results through HTMX while retaining standard form actions
@@ -1150,9 +1154,16 @@ the named database volume; the expected ranking record count remained
 available. Port 3036 was used for that isolated environment. It is not
 the default examiner port.
 
-The final GitHub-clone deployment has not yet been verified. Current
-Docker deployment files are present in the local worktree but remain
-untracked; see [Known Limitations and Pending Verification](#known-limitations-and-pending-verification).
+On December 25, 2026, the final application and deployment commit
+(`510758f`) was freshly cloned from GitHub into
+`D:\SE-Final-Exam-final-check` and deployed with `docker compose up`.
+The fresh clone succeeded; automatic database schema initialization
+completed, and the automatic ETL imported all 9,000 ranking records.
+The database and web services started successfully. The application
+health endpoint returned `OK` with 9,000 rankings, all 23 automated
+HTTP integration and regression tests passed with zero failures, and
+the homepage loaded at <http://127.0.0.1:3035/>. The displayed dataset
+statistics matched the expected values.
 
 ### Independent technical review
 
@@ -1268,17 +1279,10 @@ Examples from the current history include:
 | Feature 6 — Performance Trends | `1c07bcc` |
 | Responsive UI and accessibility | `5c1d95d` |
 | HTTP integration and regression tests | `d612640` |
+| Task 5 — deployment and fresh-clone verification | `510758f` |
 
-Task 5 files are currently implemented and tested locally but are not
-committed yet; no Task 5 commit is claimed here.
+## Known Limitations
 
-## Known Limitations and Pending Verification
-
-- Fresh-clone deployment from the final GitHub repository remains
-  unverified.
-- `compose.yaml`, `database/Dockerfile`, and
-  `database/04-reader-access.sql` are currently untracked. They must be
-  committed before the documented fresh-clone workflow can use them.
 - Segment-code mappings are inferred from the supplied dataset and are
   not presented as an official TOP500 code dictionary.
 - The project is intended as a local examination demonstration.
