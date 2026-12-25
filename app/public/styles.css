@@ -129,3 +129,93 @@ a:focus-visible {
         padding: 16px;
     }
 }
+
+/* Analysis pages */
+.navigation {
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    text-decoration: underline;
+}
+
+.analysis-description {
+    color: #52677a;
+    margin-bottom: 1.25rem;
+}
+
+.analysis-panel {
+    background: #ffffff;
+    border: 1px solid #dce3e8;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.analysis-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.analysis-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1 1 220px;
+}
+
+.analysis-field label {
+    font-weight: 600;
+}
+
+.analysis-field select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #102d40;
+    font: inherit;
+}
+
+.analysis-table-wrap {
+    overflow-x: auto;
+}
+
+.analysis-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.analysis-table th,
+.analysis-table td {
+    padding: 0.85rem;
+    border-bottom: 1px solid #dce3e8;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.analysis-table th {
+    background: #eef3f7;
+    color: #102d40;
+}
+
+.analysis-table tbody tr:hover {
+    background: #f0f7f8;
+}
+
+.analysis-table .numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}

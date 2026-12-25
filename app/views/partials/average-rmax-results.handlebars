@@ -1,0 +1,39 @@
+<section id="average-rmax-results"
+         aria-live="polite"
+         data-result-count="{{resultCount}}"
+         data-ranking-count="{{rankingCount}}">
+
+    <h2>Average performance by segment</h2>
+
+    <p class="analysis-description">
+        {{resultCount}} segment-list groups from
+        {{rankingCountFormatted}} ranking records.
+    </p>
+
+    {{#if rows}}
+    <div class="analysis-table-wrap">
+        <table class="analysis-table">
+            <thead>
+                <tr>
+                    <th scope="col">Publication list</th>
+                    <th scope="col">Segment</th>
+                    <th scope="col" class="numeric">Computers</th>
+                    <th scope="col" class="numeric">Average Rmax (TFlop/s)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each rows}}
+                <tr data-list-id="{{listId}}">
+                    <td>{{listLabel}}</td>
+                    <td>{{segmentName}}</td>
+                    <td class="numeric">{{computerCount}}</td>
+                    <td class="numeric">{{averageRmax}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+    <p>No matching records were found.</p>
+    {{/if}}
+</section>

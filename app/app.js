@@ -55,6 +55,8 @@ app.get('/overview/metrics', async (req, res) => {
 });
 
 // Verify database connectivity and application readiness.
+app.use('/average-rmax', require('./routes/average-rmax'));
+
 app.get('/health', async (req, res) => {
     const overview = await getOverview();
 

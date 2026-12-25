@@ -1,0 +1,45 @@
+<h1>Average Rmax</h1>
+
+<p class="analysis-description">
+    Compare average measured performance across segments
+    and publication lists.
+</p>
+
+<section class="analysis-panel">
+    <form class="analysis-toolbar"
+          method="get"
+          action="/average-rmax"
+          hx-get="/average-rmax"
+          hx-target="#average-rmax-results"
+          hx-swap="outerHTML">
+
+        <div class="analysis-field">
+            <label for="list">Publication list</label>
+            <select id="list" name="list">
+                <option value="" {{#if allLists}}selected{{/if}}>
+                    All publication lists
+                </option>
+                {{#each lists}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>
+                    {{label}}
+                </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="analysis-field">
+            <label for="sort">Order by</label>
+            <select id="sort" name="sort">
+                {{#each sortOptions}}
+                <option value="{{value}}" {{#if selected}}selected{{/if}}>
+                    {{label}}
+                </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <button type="submit">Apply filters</button>
+    </form>
+
+    {{> average-rmax-results}}
+</section>
