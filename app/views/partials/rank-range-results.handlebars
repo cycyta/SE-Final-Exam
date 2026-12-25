@@ -1,0 +1,77 @@
+<section id="rank-range-results"
+         data-list-id="{{listId}}"
+         data-min-rank="{{minRank}}"
+         data-max-rank="{{maxRank}}"
+         data-result-count="{{resultCount}}"
+         aria-live="polite">
+
+    {{#if validationError}}
+
+        <p class="rank-range-error" role="alert">
+            {{validationError}}
+        </p>
+
+    {{else}}
+
+        <h2>{{publication}} - Ranks {{minRank}} to {{maxRank}}</h2>
+
+        <p class="analysis-description">
+            {{resultCount}} supercomputers within the selected rank range.
+        </p>
+
+        {{#if hasRows}}
+
+            <div class="analysis-table-wrap">
+
+                <table class="analysis-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="numeric">Rank</th>
+                            <th scope="col">System ID</th>
+                            <th scope="col">Computer description</th>
+                            <th scope="col">Site</th>
+                            <th scope="col">Country</th>
+                            <th scope="col" class="numeric">Rmax (TFlop/s)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {{#each rows}}
+                            <tr data-rank="{{rank}}"
+                                data-system-id="{{systemId}}">
+                                <td class="numeric">{{rank}}</td>
+                                <td>
+                                    <a class="rank-range-link"
+                                       href="/rank-history?system={{systemId}}">
+                                        {{systemId}}
+                                    </a>
+                                </td>
+                                <td class="rank-range-description">
+                                    {{description}}
+                                    <span class="rank-range-manufacturer">
+                                        {{manufacturer}}
+                                    </span>
+                                </td>
+                                <td class="rank-range-site">{{siteName}}</td>
+                                <td>{{countryName}}</td>
+                                <td class="numeric">{{rmax}}</td>
+                            </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p class="analysis-description">
+                Select a system ID to explore its historical rankings.
+            </p>
+
+        {{else}}
+
+            <p>No supercomputers match the selected rank range.</p>
+
+        {{/if}}
+
+    {{/if}}
+
+</section>

@@ -1,0 +1,62 @@
+<h1>Supercomputer Rank Range</h1>
+
+<p class="analysis-description">
+    Find supercomputers between two ranking positions
+    in a selected TOP500 publication list.
+</p>
+
+<section class="analysis-panel"
+         hx-on::before-swap="if (event.detail.xhr.status === 400) { event.detail.shouldSwap = true; event.detail.isError = false; }">
+
+    <form class="rank-range-toolbar"
+          method="get"
+          action="/rank-range"
+          hx-get="/rank-range"
+          hx-target="#rank-range-results"
+          hx-swap="outerHTML">
+
+        <div class="analysis-field">
+            <label for="rank-range-list">Publication list</label>
+
+            <select id="rank-range-list" name="list" required>
+                {{#each lists}}
+                    <option value="{{id}}"{{#if selected}} selected{{/if}}>
+                        {{label}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="analysis-field">
+            <label for="min-rank">Starting rank</label>
+
+            <input id="min-rank"
+                   type="number"
+                   name="min"
+                   min="1"
+                   max="500"
+                   step="1"
+                   value="{{minRank}}"
+                   required>
+        </div>
+
+        <div class="analysis-field">
+            <label for="max-rank">Ending rank</label>
+
+            <input id="max-rank"
+                   type="number"
+                   name="max"
+                   min="1"
+                   max="500"
+                   step="1"
+                   value="{{maxRank}}"
+                   required>
+        </div>
+
+        <button type="submit">Apply filters</button>
+
+    </form>
+
+    {{> rank-range-results}}
+
+</section>

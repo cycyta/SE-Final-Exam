@@ -295,3 +295,60 @@ a:focus-visible {
     border-radius: 6px;
     color: #102d40;
 }
+
+/* Supercomputer rank range */
+.rank-range-toolbar {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) 1fr 1fr auto;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.rank-range-toolbar input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.85rem;
+    border: 1px solid #cbd5df;
+    border-radius: 6px;
+    background: white;
+    color: #102d40;
+    font: inherit;
+}
+
+.analysis-table .rank-range-description {
+    white-space: normal;
+    min-width: 220px;
+}
+
+.analysis-table .rank-range-site {
+    white-space: normal;
+    min-width: 160px;
+}
+
+.rank-range-manufacturer {
+    display: block;
+    margin-top: 0.3rem;
+    color: #526777;
+    font-size: 0.85rem;
+}
+
+.rank-range-link {
+    color: #176e78;
+    text-decoration: underline;
+}
+
+.rank-range-error {
+    padding: 1rem;
+    border: 1px solid #e6b6b6;
+    border-radius: 6px;
+    background: #fff2f2;
+    color: #9f2525;
+}
+
+@media (max-width: 800px) {
+    .rank-range-toolbar {
+        grid-template-columns: 1fr;
+    }
+}
