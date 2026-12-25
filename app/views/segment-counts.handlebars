@@ -11,7 +11,8 @@
           action="/segment-counts"
           hx-get="/segment-counts"
           hx-target="#segment-counts-results"
-          hx-swap="outerHTML">
+          hx-swap="outerHTML"
+          hx-indicator="#segment-counts-loading">
 
         <div class="analysis-field">
             <label for="segment-list">Publication list</label>
@@ -24,7 +25,13 @@
             </select>
         </div>
 
-        <button type="submit">Apply filter</button>
+        <button type="submit">
+            Apply filter
+            <span id="segment-counts-loading"
+                  class="htmx-indicator"
+                  role="status"
+                  aria-live="polite">Loading...</span>
+        </button>
     </form>
 
     {{> segment-counts-results}}

@@ -13,6 +13,7 @@
         hx-get="/performance-trends"
         hx-target="#performance-trends-results"
         hx-swap="outerHTML"
+        hx-indicator="#performance-trends-loading"
     >
         <div class="analysis-field">
             <label for="performance-metric">
@@ -28,7 +29,13 @@
             </select>
         </div>
 
-        <button type="submit">Apply filter</button>
+        <button type="submit">
+            Apply filter
+            <span id="performance-trends-loading"
+                  class="htmx-indicator"
+                  role="status"
+                  aria-live="polite">Loading...</span>
+        </button>
     </form>
 
     {{> performance-trends-results}}

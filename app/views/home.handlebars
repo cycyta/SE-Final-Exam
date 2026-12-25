@@ -9,10 +9,60 @@
         <button type="button"
                 hx-get="/overview/metrics"
                 hx-target="#overview-metrics"
-                hx-swap="outerHTML">
+                hx-swap="outerHTML"
+                hx-indicator="#overview-loading">
             Refresh data
+            <span id="overview-loading"
+                  class="htmx-indicator"
+                  role="status"
+                  aria-live="polite">Refreshing...</span>
         </button>
     </div>
 
     {{> overview-metrics overview}}
+</section>
+
+<section class="feature-section" aria-labelledby="feature-heading">
+    <div class="section-heading">
+        <h2 id="feature-heading">Explore TOP500 data</h2>
+        <p>Choose a view to analyze historical rankings and performance.</p>
+    </div>
+
+    <div class="feature-grid">
+        <a class="feature-card" href="/average-rmax">
+            <h3>Average Rmax</h3>
+            <p>Compare average performance across segments and publication lists.</p>
+            <span class="feature-card-link">Open Average Rmax</span>
+        </a>
+
+        <a class="feature-card" href="/segment-counts">
+            <h3>Segment Counts</h3>
+            <p>See how supercomputer counts are distributed across segments.</p>
+            <span class="feature-card-link">Open Segment Counts</span>
+        </a>
+
+        <a class="feature-card" href="/rank-history">
+            <h3>Rank History</h3>
+            <p>Trace an individual supercomputer's ranks over time.</p>
+            <span class="feature-card-link">Open Rank History</span>
+        </a>
+
+        <a class="feature-card" href="/country-sites">
+            <h3>Country and Site Counts</h3>
+            <p>Compare site counts within a country and publication list.</p>
+            <span class="feature-card-link">Open Country and Site Counts</span>
+        </a>
+
+        <a class="feature-card" href="/rank-range">
+            <h3>Rank Range</h3>
+            <p>Find systems within a selected inclusive ranking range.</p>
+            <span class="feature-card-link">Open Rank Range</span>
+        </a>
+
+        <a class="feature-card" href="/performance-trends">
+            <h3>Historical Performance Trends</h3>
+            <p>Review maximum, average, and total Rmax across publication lists.</p>
+            <span class="feature-card-link">Open Performance Trends</span>
+        </a>
+    </div>
 </section>

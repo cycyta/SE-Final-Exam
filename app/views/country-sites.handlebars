@@ -12,7 +12,8 @@
           action="/country-sites"
           hx-get="/country-sites"
           hx-target="#country-sites-results"
-          hx-swap="outerHTML">
+          hx-swap="outerHTML"
+          hx-indicator="#country-sites-loading">
 
         <div class="analysis-field">
             <label for="country-site-list">Publication list</label>
@@ -38,7 +39,13 @@
             </select>
         </div>
 
-        <button type="submit">Apply filters</button>
+        <button type="submit">
+            Apply filters
+            <span id="country-sites-loading"
+                  class="htmx-indicator"
+                  role="status"
+                  aria-live="polite">Loading...</span>
+        </button>
 
     </form>
 

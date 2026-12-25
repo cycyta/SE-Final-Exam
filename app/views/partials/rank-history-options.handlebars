@@ -12,7 +12,8 @@
               action="/rank-history"
               hx-get="/rank-history"
               hx-target="#rank-history-results"
-              hx-swap="outerHTML">
+              hx-swap="outerHTML"
+              hx-indicator="#system-history-loading">
 
             <input type="hidden" name="q" value="{{query}}">
 
@@ -28,7 +29,13 @@
                 </select>
             </div>
 
-            <button type="submit">Show history</button>
+            <button type="submit">
+                Show history
+                <span id="system-history-loading"
+                      class="htmx-indicator"
+                      role="status"
+                      aria-live="polite">Loading...</span>
+            </button>
 
         </form>
 

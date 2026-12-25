@@ -11,7 +11,9 @@
     </p>
 
     {{#if rows}}
-    <div class="analysis-table-wrap">
+    <p class="scroll-instruction">Scroll horizontally to view all columns.</p>
+    <div class="analysis-table-wrap" tabindex="0"
+         role="region" aria-label="Scrollable Average Rmax results">
         <table class="analysis-table">
             <thead>
                 <tr>

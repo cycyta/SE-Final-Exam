@@ -12,7 +12,8 @@
           action="/rank-history"
           hx-get="/rank-history/options"
           hx-target="#rank-history-options"
-          hx-swap="outerHTML">
+          hx-swap="outerHTML"
+          hx-indicator="#rank-history-loading">
 
         <div class="analysis-field">
             <label for="system-search">Search supercomputers</label>
@@ -25,7 +26,13 @@
                    placeholder="System ID, description, manufacturer or site">
         </div>
 
-        <button type="submit">Search</button>
+        <button type="submit">
+            Search
+            <span id="rank-history-loading"
+                  class="htmx-indicator"
+                  role="status"
+                  aria-live="polite">Loading...</span>
+        </button>
     </form>
 
     {{> rank-history-options}}

@@ -13,7 +13,8 @@
           action="/rank-range"
           hx-get="/rank-range"
           hx-target="#rank-range-results"
-          hx-swap="outerHTML">
+          hx-swap="outerHTML"
+          hx-indicator="#rank-range-loading">
 
         <div class="analysis-field">
             <label for="rank-range-list">Publication list</label>
@@ -53,7 +54,13 @@
                    required>
         </div>
 
-        <button type="submit">Apply filters</button>
+        <button type="submit">
+            Apply filters
+            <span id="rank-range-loading"
+                  class="htmx-indicator"
+                  role="status"
+                  aria-live="polite">Loading...</span>
+        </button>
 
     </form>
 

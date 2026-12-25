@@ -9,6 +9,7 @@
     <link rel="icon" type="image/png" href="/assets/favicon.png">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
         <nav class="navigation" aria-label="Main navigation">
             <a class="brand" href="/">TOP500 Explorer</a>
@@ -21,8 +22,29 @@
         </nav>
     </header>
 
-    <main class="page">
+    <main class="page" id="main-content" tabindex="-1">
         {{{body}}}
     </main>
+
+    <script>
+        (function () {
+            var path = window.location.pathname.replace(/\/+$/, '') || '/';
+            var links = document.querySelectorAll('.navigation .nav-link');
+
+            links.forEach(function (link) {
+                if (link.getAttribute('href') === path) {
+                    link.classList.add('is-active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            if (path === '/') {
+                var brand = document.querySelector('.navigation .brand');
+                if (brand) {
+                    brand.setAttribute('aria-current', 'page');
+                }
+            }
+        }());
+    </script>
 </body>
 </html>

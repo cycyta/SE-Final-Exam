@@ -11,7 +11,8 @@
           action="/average-rmax"
           hx-get="/average-rmax"
           hx-target="#average-rmax-results"
-          hx-swap="outerHTML">
+          hx-swap="outerHTML"
+          hx-indicator="#average-rmax-loading">
 
         <div class="analysis-field">
             <label for="list">Publication list</label>
@@ -38,7 +39,13 @@
             </select>
         </div>
 
-        <button type="submit">Apply filters</button>
+        <button type="submit">
+            Apply filters
+            <span id="average-rmax-loading"
+                  class="htmx-indicator"
+                  role="status"
+                  aria-live="polite">Loading...</span>
+        </button>
     </form>
 
     {{> average-rmax-results}}
