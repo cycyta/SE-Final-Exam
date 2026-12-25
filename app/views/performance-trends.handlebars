@@ -1,0 +1,35 @@
+<h1>Historical Performance Trends</h1>
+
+<p class="analysis-description">
+    Explore changes in measured supercomputer performance
+    across all historical TOP500 publication lists.
+</p>
+
+<section class="analysis-panel">
+    <form
+        class="analysis-toolbar performance-trends-toolbar"
+        action="/performance-trends"
+        method="get"
+        hx-get="/performance-trends"
+        hx-target="#performance-trends-results"
+        hx-swap="outerHTML"
+    >
+        <div class="analysis-field">
+            <label for="performance-metric">
+                Performance indicator
+            </label>
+
+            <select id="performance-metric" name="metric">
+                {{#each metricOptions}}
+                    <option value="{{value}}" {{#if selected}}selected{{/if}}>
+                        {{label}}
+                    </option>
+                {{/each}}
+            </select>
+        </div>
+
+        <button type="submit">Apply filter</button>
+    </form>
+
+    {{> performance-trends-results}}
+</section>

@@ -1,0 +1,91 @@
+<section
+    id="performance-trends-results"
+    data-metric="{{metric}}"
+    data-publication-count="{{publicationCount}}"
+    data-ranking-count="{{rankingCount}}"
+    aria-live="polite"
+>
+    <h2>{{metricLabel}} by publication list</h2>
+
+    <p class="analysis-description">
+        {{publicationCount}} publication lists from
+        {{formattedRankingCount}} ranking records.
+    </p>
+
+    <p>{{metricDescription}}</p>
+
+    <p class="analysis-description">
+        Performance in TFlop/s. All bars use a common
+        scale from zero to {{chartMaximum}} TFlop/s.
+    </p>
+
+    <div class="performance-chart">
+        {{#each rows}}
+            <div
+                class="performance-chart-row"
+                data-chart-list-id="{{listId}}"
+                data-metric-value="{{metricRaw}}"
+            >
+                <span class="performance-chart-date">
+                    {{publication}}
+                </span>
+
+                <div class="performance-chart-track" aria-hidden="true">
+                    <div
+                        class="performance-chart-bar"
+                        style="width: {{barPercent}}%;"
+                    ></div>
+                </div>
+
+                <span class="performance-chart-value">
+                    {{metricValue}}
+                </span>
+            </div>
+        {{/each}}
+    </div>
+
+    <h2>Historical performance data</h2>
+
+    <div class="analysis-table-wrap">
+        <table class="analysis-table">
+            <thead>
+                <tr>
+                    <th scope="col">Publication list</th>
+                    <th scope="col" class="numeric">Computers</th>
+                    <th scope="col" class="numeric">
+                        Maximum Rmax (TFlop/s)
+                    </th>
+                    <th scope="col" class="numeric">
+                        Average Rmax (TFlop/s)
+                    </th>
+                    <th scope="col" class="numeric">
+                        Total Rmax (TFlop/s)
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {{#each rows}}
+                    <tr
+                        data-list-id="{{listId}}"
+                        data-computer-count="{{computerCount}}"
+                        data-max-rmax="{{maxRaw}}"
+                        data-avg-rmax="{{avgRaw}}"
+                        data-total-rmax="{{totalRaw}}"
+                    >
+                        <td>{{publication}}</td>
+                        <td class="numeric">{{computerCount}}</td>
+                        <td class="numeric">{{maxRmax}}</td>
+                        <td class="numeric">{{avgRmax}}</td>
+                        <td class="numeric">{{totalRmax}}</td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+
+    <p class="analysis-description">
+        Total Rmax is the sum of individual measured
+        performance values, not a combined system benchmark.
+    </p>
+</section>

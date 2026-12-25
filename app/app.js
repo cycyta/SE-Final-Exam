@@ -65,6 +65,8 @@ app.use('/country-sites', require('./routes/country-sites'));
 
 app.use('/rank-range', require('./routes/rank-range'));
 
+app.use('/performance-trends', require('./routes/performance-trends'));
+
 app.get('/health', async (req, res) => {
     const overview = await getOverview();
 
